@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AndroidAssignments</string>
+    <string name="hello_message">హలో ప్రపంచం!</string>
+    <string name="ButtonText">నేను బటన్‌ను</string>
+</resources>

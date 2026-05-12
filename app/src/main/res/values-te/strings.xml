@@ -1,5 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+
     <string name="app_name">AndroidAssignments</string>
+
     <string name="hello_message">హలో ప్రపంచం!</string>
-    <string name="ButtonText">నేను బటన్‌ను</string>
+    <string name="ButtonText">నేను బటన్</string>
+
+    <string name="Login">లాగిన్</string>
+    <string name="login_name">లాగిన్ పేరు</string>
+    <string name="password">పాస్‌వర్డ్</string>
+
+    <string name="radio_button">రేడియో బటన్</string>
+    <string name="check_box">చెక్ బాక్స్</string>
+    <string name="switch_text">ఇది ఏమి చేస్తుంది?</string>
+    <string name="camera">కెమెరా</string>
+
 </resources>

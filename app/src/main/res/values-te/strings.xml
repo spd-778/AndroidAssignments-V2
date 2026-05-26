@@ -6,7 +6,7 @@
     <string name="hello_message">హలో ప్రపంచం!</string>
     <string name="ButtonText">నేను బటన్</string>
 
-    <string name="Login">లాగిన్</string>
+    <string name="login">లాగిన్</string>
     <string name="login_name">లాగిన్ పేరు</string>
     <string name="password">పాస్‌వర్డ్</string>
 
@@ -14,5 +14,30 @@
     <string name="check_box">చెక్ బాక్స్</string>
     <string name="switch_text">ఇది ఏమి చేస్తుంది?</string>
     <string name="camera">కెమెరా</string>
+
+    <string name="switch_on">స్విచ్ ఆన్ చేయబడింది</string>
+    <string name="switch_off">స్విచ్ ఆఫ్ చేయబడింది</string>
+
+    <string name="dialog_title">కార్యకలాపం ముగించు</string>
+    <string name="dialog_message">
+        మీరు ముగించాలనుకుంటున్నారా?
+    </string>
+
+    <string name="yes">అవును</string>
+    <string name="no">కాదు</string>
+    <string name="ok">అవును</string>
+    <string name="cancel">కాదు</string>
+
+    <string name="camera_intent_started">కెమెరా ఇంటెంట్ ప్రారంభమైంది</string>
+    <string name="no_camera_app">కెమెరా యాప్ కనుగొనబడలేదు</string>
+    <string name="email_required">ఈమెయిల్ అవసరం</string>
+    <string name="invalid_email">చెల్లని ఈమెయిల్</string>
+    <string name="password_required">పాస్‌వర్డ్ అవసరం</string>
+    <string name="main_activity_toast">ListItemsActivity పంపింది: %s</string>
+    <string name="start_chat">చాట్ ప్రారంభించండి</string>
+    <string name="send">పంపండి</string>
+    <string name="chat_hint">ఒక సందేశాన్ని టైప్ చేయండి</string>
+    <string name="outgoing_msg_desc">అవుట్‌గోయింగ్ సందేశం</string>
+    <string name="incoming_msg_desc">ఇన్‌కమింగ్ సందేశం</string>
 
 </resources>

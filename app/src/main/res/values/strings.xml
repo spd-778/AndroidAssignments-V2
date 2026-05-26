@@ -6,7 +6,7 @@
     <string name="hello_message">Hello World!</string>
     <string name="ButtonText">I\'m a button</string>
 
-    <string name="Login">Login</string>
+    <string name="login">Login</string>
     <string name="login_name">login name</string>
     <string name="password">password</string>
 
@@ -14,5 +14,28 @@
     <string name="check_box">CheckBox</string>
     <string name="switch_text">What does this do?</string>
     <string name="camera">camera</string>
+
+    <string name="switch_on">Switch is On</string>
+    <string name="switch_off">Switch is Off</string>
+
+    <string name="dialog_title">Finish Activity</string>
+    <string name="dialog_message">Do you want to finish?</string>
+
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="ok">Yes</string>
+    <string name="cancel">No</string>
+
+    <string name="camera_intent_started">Camera Intent Started</string>
+    <string name="no_camera_app">No camera app found</string>
+    <string name="email_required">Email required</string>
+    <string name="invalid_email">Invalid email</string>
+    <string name="password_required">Password required</string>
+    <string name="main_activity_toast">ListItemsActivity passed: %s</string>
+    <string name="start_chat">Start Chat</string>
+    <string name="send">Send</string>
+    <string name="chat_hint">Type a message</string>
+    <string name="outgoing_msg_desc">Outgoing message</string>
+    <string name="incoming_msg_desc">Incoming message</string>
 
 </resources>

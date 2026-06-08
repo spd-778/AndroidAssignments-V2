@@ -11,15 +11,10 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    String TAG = "MainActivity";
+    private final String TAG = "MainActivity";
 
-    Button button;
-    Button startChatButton;
-
-    public void print(String message) {
-        Log.i(TAG, message);
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
+    private Button button;
+    private Button startChatButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,10 +36,12 @@ public class MainActivity extends AppCompatActivity {
             startActivityForResult(intent, 10);
         });
 
-        startChatButton.setOnClickListener(view -> {
+        startChatButton.setOnClickListener(v -> {
             Log.i(TAG, "User clicked Start Chat");
-            Intent intent = new Intent(MainActivity.this, ChatWindow.class);
-            startActivity(intent);
+            Intent nextPage =
+                    new Intent(MainActivity.this,
+                            ChatWindow.class);
+            startActivity(nextPage);
         });
     }
 

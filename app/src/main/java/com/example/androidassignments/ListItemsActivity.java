@@ -36,24 +36,35 @@ public class ListItemsActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_list_items);
 
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         switch1 = findViewById(R.id.switch1);
         checkBox = findViewById(R.id.checkBox);
         imageButton = findViewById(R.id.imageButton);
 
-        // SWITCH
         switch1.setOnCheckedChangeListener((buttonView, isChecked) -> {
             if (isChecked) {
-                Toast.makeText(getApplicationContext(), "Switch is On", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getApplicationContext(),
+                        "Switch is On",
+                        Toast.LENGTH_SHORT).show();
+
                 Log.i(TAG, "Switch is On");
+
             } else {
-                Toast.makeText(getApplicationContext(), "Switch is Off", Toast.LENGTH_LONG).show();
+
+                Toast.makeText(getApplicationContext(),
+                        "Switch is Off",
+                        Toast.LENGTH_LONG).show();
+
                 Log.i(TAG, "Switch is Off");
             }
         });
 
-        // CHECKBOX
         checkBox.setOnCheckedChangeListener(
                 new CompoundButton.OnCheckedChangeListener() {
+
                     @Override
                     public void onCheckedChanged(
                             CompoundButton compoundButton,
@@ -65,11 +76,8 @@ public class ListItemsActivity extends AppCompatActivity {
                                     new AlertDialog.Builder(
                                             ListItemsActivity.this);
 
-                            builder.setTitle(
-                                            R.string.dialog_title)
-
-                                    .setMessage(
-                                            R.string.dialog_message)
+                            builder.setTitle(R.string.dialog_title)
+                                    .setMessage(R.string.dialog_message)
 
                                     .setPositiveButton(
                                             R.string.yes,
@@ -87,29 +95,31 @@ public class ListItemsActivity extends AppCompatActivity {
                                                         resultIntent);
 
                                                 Log.i(TAG, "onFinish");
+
                                                 finish();
                                             })
 
                                     .setNegativeButton(
                                             R.string.no,
-                                            (dialog, id) -> {
-
-                                                dialog.dismiss();
-                                            })
+                                            (dialog, id) ->
+                                                    dialog.dismiss())
 
                                     .show();
                         }
                     }
                 });
 
-        // CAMERA BUTTON
         imageButton.setOnClickListener(view -> {
 
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.CAMERA)
                     != PackageManager.PERMISSION_GRANTED) {
 
-                ActivityCompat.requestPermissions(this,
-                        new String[]{Manifest.permission.CAMERA}, 100);
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.CAMERA},
+                        100);
 
             } else {
 
@@ -119,42 +129,65 @@ public class ListItemsActivity extends AppCompatActivity {
     }
 
     private void launchCamera() {
+
         try {
 
             Intent cameraIntent =
                     new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
 
-            Toast.makeText(ListItemsActivity.this, "Camera Intent Started", Toast.LENGTH_LONG).show();
+            Toast.makeText(
+                    ListItemsActivity.this,
+                    "Camera Intent Started",
+                    Toast.LENGTH_LONG).show();
+
             Log.i(TAG, "Camera Intent Started");
 
             startActivityForResult(cameraIntent, 200);
 
         } catch (Exception e) {
+
             Log.e(TAG, "Error starting camera", e);
-            Toast.makeText(ListItemsActivity.this, getString(R.string.no_camera_app), Toast.LENGTH_LONG).show();
+
+            Toast.makeText(
+                    ListItemsActivity.this,
+                    getString(R.string.no_camera_app),
+                    Toast.LENGTH_LONG).show();
+
             Log.i(TAG, getString(R.string.no_camera_app));
         }
     }
 
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    public void onRequestPermissionsResult(
+            int requestCode,
+            @NonNull String[] permissions,
+            @NonNull int[] grantResults) {
+
+        super.onRequestPermissionsResult(
+                requestCode,
+                permissions,
+                grantResults);
 
         if (requestCode == 100) {
 
-            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            if (grantResults.length > 0 &&
+                    grantResults[0] ==
+                            PackageManager.PERMISSION_GRANTED) {
 
                 launchCamera();
 
             } else {
 
-                Toast.makeText(this, "Camera permission denied", Toast.LENGTH_LONG).show();
+                Toast.makeText(
+                        this,
+                        "Camera permission denied",
+                        Toast.LENGTH_LONG).show();
+
                 Log.i(TAG, "Camera permission denied");
             }
         }
     }
 
-    // CAMERA RESULT
     @Override
     protected void onActivityResult(
             int requestCode,
@@ -179,8 +212,19 @@ public class ListItemsActivity extends AppCompatActivity {
     }
 
     public void print(String message) {
+
         Log.i(TAG, message);
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+
+        Toast.makeText(
+                this,
+                message,
+                Toast.LENGTH_SHORT).show();
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     @Override

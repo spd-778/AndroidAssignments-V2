@@ -1,0 +1,38 @@
+@startuml
+
+class LoginActivity <<Activity>> {
+    onCreate()
+}
+
+class MainActivity <<Activity>> {
+    onCreate()
+}
+
+class ListItemsActivity <<Activity>>
+
+class ChatWindow <<Activity>> {
+    sendMessage()
+}
+
+class ChatLogic <<Logic>> {
+    isEven()
+    formatMessage()
+    addMessage()
+}
+
+class ChatHistory <<Model>>
+
+class LoginValidator <<Utility>> {
+    validate()
+}
+
+LoginActivity --> LoginValidator : validates user
+LoginActivity --> MainActivity : launches
+
+MainActivity --> ListItemsActivity : opens
+MainActivity --> ChatWindow : opens
+
+ChatWindow --> ChatLogic : uses
+ChatWindow --> ChatHistory : stores messages
+
+@enduml

@@ -15,30 +15,42 @@
 
     <application
         android:allowBackup="true"
-        android:label="AndroidAssignments"
+        android:label=""
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.AndroidAssignments">
 
         <meta-data
-            android:name="android.support.PARENT_ACTIVITY"
+            android:name="android.support.PARENT_ACTIV%ITY"
             android:value=".LoginActivity" />
 
         <activity
             android:name=".MainActivity"
             android:parentActivityName=".LoginActivity"
-            android:exported="false" />
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".LoginActivity" />
+        </activity>
 
         <activity
             android:name=".ListItemsActivity"
             android:parentActivityName=".MainActivity"
-            android:exported="false" />
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
 
         <activity
             android:name=".ChatWindow"
             android:parentActivityName=".MainActivity"
-            android:exported="false" />
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value=".MainActivity" />
+        </activity>
 
         <activity
             android:name=".LoginActivity"

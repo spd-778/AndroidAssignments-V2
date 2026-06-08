@@ -23,6 +23,11 @@ public class LoginActivity extends AppCompatActivity {
         Log.i(TAG, "inside onCreate");
         setContentView(R.layout.activity_login);
 
+        // Hide Action Bar
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().hide();
+        }
+
         emailEditText = findViewById(R.id.emailEditText);
         passwordEditText = findViewById(R.id.passwordEditText);
         Button loginButton = findViewById(R.id.loginButton);
@@ -36,12 +41,16 @@ public class LoginActivity extends AppCompatActivity {
             String password = passwordEditText.getText().toString();
 
             if (!LoginValidator.isValidEmail(email)) {
-                Toast.makeText(this, getString(R.string.invalid_email), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,
+                        getString(R.string.invalid_email),
+                        Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (!LoginValidator.isValidPassword(password)) {
-                Toast.makeText(this, getString(R.string.password_required), Toast.LENGTH_SHORT).show();
+                Toast.makeText(this,
+                        getString(R.string.password_required),
+                        Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -49,7 +58,10 @@ public class LoginActivity extends AppCompatActivity {
             editor.putString("DefaultEmail", email);
             editor.apply();
 
-            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
+            Intent intent =
+                    new Intent(LoginActivity.this,
+                            MainActivity.class);
+
             startActivity(intent);
         });
     }

@@ -1,0 +1,79 @@
+@startuml
+
+class LoginActivity <<Activity>> {
+    +onCreate()
+    +onStart()
+    +onResume()
+    +onPause()
+    +onStop()
+    +onDestroy()
+}
+
+class MainActivity <<Activity>> {
+    +onCreate()
+    +onActivityResult()
+    +onStart()
+    +onResume()
+    +onPause()
+    +onStop()
+    +onDestroy()
+}
+
+class ListItemsActivity <<Activity>> {
+    +onCreate()
+    +launchCamera()
+    +onRequestPermissionsResult()
+    +onActivityResult()
+    +print()
+    +onSupportNavigateUp()
+    +onStart()
+    +onResume()
+    +onPause()
+    +onStop()
+    +onDestroy()
+}
+
+class ChatWindow <<Activity>> {
+    +onCreate()
+    +onSupportNavigateUp()
+    +onStart()
+    +onResume()
+    +onPause()
+    +onStop()
+    +onDestroy()
+}
+
+class ChatAdapter {
+    +getCount()
+    +getItem()
+    +getView()
+}
+
+class ChatLogic <<Logic>> {
+    +isEven()
+    +formatMessage()
+    +addMessage()
+}
+
+class ChatHistory <<Model>>
+
+class LoginValidator <<Utility>> {
+    +isValidEmail()
+    +isValidPassword()
+}
+
+LoginActivity --> LoginValidator : validates credentials
+LoginActivity --> MainActivity : starts
+
+MainActivity --> ListItemsActivity : launches
+MainActivity --> ChatWindow : launches
+
+ListItemsActivity --> MainActivity : returns result
+
+ChatWindow --> ChatLogic : formats messages
+ChatWindow --> ChatHistory : stores messages
+ChatWindow *-- ChatAdapter : contains
+
+ChatAdapter --> ChatLogic : checks even rows
+
+@enduml

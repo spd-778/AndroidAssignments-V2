@@ -12,39 +12,53 @@ import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
 
 public class ChatWindow extends AppCompatActivity {
 
     private final String TAG = "ChatWindow";
+
     private ListView listView;
-    private EditText chatEditText;
-    private final ChatHistory chatHistory = new ChatHistory();
+    private EditText textInput;
+    private Button sendButton;
+
+    private ArrayList<String> messages = new ArrayList<>();
+
     private ChatAdapter messageAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Log.i(TAG, "inside onCreate");
+
         setContentView(R.layout.activity_chat_window);
 
-        listView = findViewById(R.id.chatView);
-        chatEditText = findViewById(R.id.chatEditText);
-        Button sendButton = findViewById(R.id.sendButton);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
+        listView = findViewById(R.id.listView);
+        textInput = findViewById(R.id.textInput);
+        sendButton = findViewById(R.id.sendButton);
 
         messageAdapter = new ChatAdapter(this);
         listView.setAdapter(messageAdapter);
 
-        sendButton.setOnClickListener(view -> {
-            String message = chatEditText.getText().toString();
-            if (!message.isEmpty()) {
-                chatHistory.addMessage(message);
-                chatEditText.setText("");
-                messageAdapter.notifyDataSetChanged();
-            }
+        sendButton.setOnClickListener(v -> {
+
+            String message = textInput.getText().toString();
+            ChatLogic.addMessage(messages, message);
+            messageAdapter.notifyDataSetChanged();
+            textInput.setText("");
         });
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     @Override
@@ -78,34 +92,44 @@ public class ChatWindow extends AppCompatActivity {
     }
 
     private class ChatAdapter extends ArrayAdapter<String> {
+
         public ChatAdapter(Context ctx) {
             super(ctx, 0);
         }
 
         @Override
         public int getCount() {
-            return chatHistory.getSize();
+            return messages.size();
         }
 
-        @Nullable
         @Override
         public String getItem(int position) {
-            return chatHistory.getMessage(position);
+            return messages.get(position);
         }
 
-        @NonNull
         @Override
-        public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-            LayoutInflater inflater = ChatWindow.this.getLayoutInflater();
-            View result;
+        public View getView(int position,
+                            View convertView,
+                            ViewGroup parent) {
 
-            if (position % 2 == 0) {
-                result = inflater.inflate(R.layout.chat_row_outgoing, parent, false);
+            LayoutInflater inflater =
+                    ChatWindow.this.getLayoutInflater();
+
+            View result = null;
+
+            if (ChatLogic.isEven(position)) {
+                result = inflater.inflate(
+                        R.layout.chat_row_outgoing,
+                        null);
             } else {
-                result = inflater.inflate(R.layout.chat_row_incoming, parent, false);
+                result = inflater.inflate(
+                        R.layout.chat_row_incoming,
+                        null);
             }
 
-            TextView message = result.findViewById(R.id.messageText);
+            TextView message =
+                    result.findViewById(R.id.message_text);
+
             message.setText(getItem(position));
 
             return result;

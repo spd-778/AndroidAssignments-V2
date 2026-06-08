@@ -23,15 +23,56 @@ public class ChatInstrumentalTest {
             new ActivityScenarioRule<>(ChatWindow.class);
 
     @Test
-    public void testSendMessage() {
-        String testMessage = "Hello Android!";
-        onView(withId(R.id.chatEditText)).perform(typeText(testMessage));
-        onView(withId(R.id.sendButton)).perform(click());
+    public void sendButtonExists() {
+        onView(withId(R.id.sendButton))
+                .check(matches(isDisplayed()));
+    }
 
-        // Check if message is in ListView
-        onView(withText(testMessage)).check(matches(isDisplayed()));
-        
-        // Check if EditText is cleared
-        onView(withId(R.id.chatEditText)).check(matches(withText("")));
+    @Test
+    public void sendMessageTest() {
+
+        onView(withId(R.id.textInput))
+                .perform(typeText("Hello"));
+
+        onView(withId(R.id.sendButton))
+                .perform(click());
+
+        onView(withText("Hello"))
+                .check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void editTextClearsTest() {
+
+        onView(withId(R.id.textInput))
+                .perform(typeText("Test"));
+
+        onView(withId(R.id.sendButton))
+                .perform(click());
+
+        onView(withId(R.id.textInput))
+                .check(matches(withText("")));
+    }
+
+    @Test
+    public void sendTwoMessagesTest() {
+
+        onView(withId(R.id.textInput))
+                .perform(typeText("One"));
+
+        onView(withId(R.id.sendButton))
+                .perform(click());
+
+        onView(withText("One"))
+                .check(matches(isDisplayed()));
+
+        onView(withId(R.id.textInput))
+                .perform(typeText("Two"));
+
+        onView(withId(R.id.sendButton))
+                .perform(click());
+
+        onView(withText("Two"))
+                .check(matches(isDisplayed()));
     }
 }

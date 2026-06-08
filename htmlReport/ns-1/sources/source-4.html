@@ -1,0 +1,417 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ListItemsActivity</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.androidassignments</a>
+</div>
+
+<h1>Coverage Summary for Class: ListItemsActivity (com.example.androidassignments)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ListItemsActivity</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/20)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/61)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ListItemsActivity$1</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/18)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/22)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/75)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.androidassignments;
+&nbsp;
+&nbsp;import android.Manifest;
+&nbsp;import android.app.Activity;
+&nbsp;import android.app.AlertDialog;
+&nbsp;import android.content.Intent;
+&nbsp;import android.content.pm.PackageManager;
+&nbsp;import android.graphics.Bitmap;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.provider.MediaStore;
+&nbsp;import android.util.Log;
+&nbsp;import android.widget.CheckBox;
+&nbsp;import android.widget.CompoundButton;
+&nbsp;import android.widget.ImageButton;
+&nbsp;import android.widget.Switch;
+&nbsp;import android.widget.Toast;
+&nbsp;
+&nbsp;import androidx.annotation.NonNull;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;import androidx.core.app.ActivityCompat;
+&nbsp;import androidx.core.content.ContextCompat;
+&nbsp;
+<b class="nc">&nbsp;public class ListItemsActivity extends AppCompatActivity {</b>
+&nbsp;
+<b class="nc">&nbsp;    String TAG = &quot;ListItemsActivity&quot;;</b>
+&nbsp;
+&nbsp;    Switch switch1;
+&nbsp;    CheckBox checkBox;
+&nbsp;    ImageButton imageButton;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+&nbsp;
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onCreate&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        setContentView(R.layout.activity_list_items);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (getSupportActionBar() != null) {</b>
+<b class="nc">&nbsp;            getSupportActionBar().setDisplayHomeAsUpEnabled(true);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        switch1 = findViewById(R.id.switch1);</b>
+<b class="nc">&nbsp;        checkBox = findViewById(R.id.checkBox);</b>
+<b class="nc">&nbsp;        imageButton = findViewById(R.id.imageButton);</b>
+&nbsp;
+<b class="nc">&nbsp;        switch1.setOnCheckedChangeListener((buttonView, isChecked) -&gt; {</b>
+<b class="nc">&nbsp;            if (isChecked) {</b>
+<b class="nc">&nbsp;                Toast.makeText(getApplicationContext(),</b>
+&nbsp;                        &quot;Switch is On&quot;,
+<b class="nc">&nbsp;                        Toast.LENGTH_SHORT).show();</b>
+&nbsp;
+<b class="nc">&nbsp;                Log.i(TAG, &quot;Switch is On&quot;);</b>
+&nbsp;
+&nbsp;            } else {
+&nbsp;
+<b class="nc">&nbsp;                Toast.makeText(getApplicationContext(),</b>
+&nbsp;                        &quot;Switch is Off&quot;,
+<b class="nc">&nbsp;                        Toast.LENGTH_LONG).show();</b>
+&nbsp;
+<b class="nc">&nbsp;                Log.i(TAG, &quot;Switch is Off&quot;);</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;
+<b class="nc">&nbsp;        checkBox.setOnCheckedChangeListener(</b>
+<b class="nc">&nbsp;                new CompoundButton.OnCheckedChangeListener() {</b>
+&nbsp;
+&nbsp;                    @Override
+&nbsp;                    public void onCheckedChanged(
+&nbsp;                            CompoundButton compoundButton,
+&nbsp;                            boolean isChecked) {
+&nbsp;
+<b class="nc">&nbsp;                        if (isChecked) {</b>
+&nbsp;
+<b class="nc">&nbsp;                            AlertDialog.Builder builder =</b>
+&nbsp;                                    new AlertDialog.Builder(
+&nbsp;                                            ListItemsActivity.this);
+&nbsp;
+<b class="nc">&nbsp;                            builder.setTitle(R.string.dialog_title)</b>
+<b class="nc">&nbsp;                                    .setMessage(R.string.dialog_message)</b>
+&nbsp;
+<b class="nc">&nbsp;                                    .setPositiveButton(</b>
+&nbsp;                                            R.string.yes,
+&nbsp;                                            (dialog, id) -&gt; {
+&nbsp;
+<b class="nc">&nbsp;                                                Intent resultIntent =</b>
+&nbsp;                                                        new Intent();
+&nbsp;
+<b class="nc">&nbsp;                                                resultIntent.putExtra(</b>
+&nbsp;                                                        &quot;Response&quot;,
+&nbsp;                                                        &quot;My information to share&quot;);
+&nbsp;
+<b class="nc">&nbsp;                                                setResult(</b>
+&nbsp;                                                        Activity.RESULT_OK,
+&nbsp;                                                        resultIntent);
+&nbsp;
+<b class="nc">&nbsp;                                                Log.i(TAG, &quot;onFinish&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;                                                finish();</b>
+&nbsp;                                            })
+&nbsp;
+<b class="nc">&nbsp;                                    .setNegativeButton(</b>
+&nbsp;                                            R.string.no,
+&nbsp;                                            (dialog, id) -&gt;
+<b class="nc">&nbsp;                                                    dialog.dismiss())</b>
+&nbsp;
+<b class="nc">&nbsp;                                    .show();</b>
+&nbsp;                        }
+&nbsp;                    }
+&nbsp;                });
+&nbsp;
+<b class="nc">&nbsp;        imageButton.setOnClickListener(view -&gt; {</b>
+&nbsp;
+<b class="nc">&nbsp;            if (ContextCompat.checkSelfPermission(</b>
+&nbsp;                    this,
+&nbsp;                    Manifest.permission.CAMERA)
+&nbsp;                    != PackageManager.PERMISSION_GRANTED) {
+&nbsp;
+<b class="nc">&nbsp;                ActivityCompat.requestPermissions(</b>
+&nbsp;                        this,
+&nbsp;                        new String[]{Manifest.permission.CAMERA},
+&nbsp;                        100);
+&nbsp;
+&nbsp;            } else {
+&nbsp;
+<b class="nc">&nbsp;                launchCamera();</b>
+&nbsp;            }
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    private void launchCamera() {
+&nbsp;
+&nbsp;        try {
+&nbsp;
+<b class="nc">&nbsp;            Intent cameraIntent =</b>
+&nbsp;                    new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+&nbsp;
+<b class="nc">&nbsp;            Toast.makeText(</b>
+&nbsp;                    ListItemsActivity.this,
+&nbsp;                    &quot;Camera Intent Started&quot;,
+<b class="nc">&nbsp;                    Toast.LENGTH_LONG).show();</b>
+&nbsp;
+<b class="nc">&nbsp;            Log.i(TAG, &quot;Camera Intent Started&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            startActivityForResult(cameraIntent, 200);</b>
+&nbsp;
+&nbsp;        } catch (Exception e) {
+&nbsp;
+<b class="nc">&nbsp;            Log.e(TAG, &quot;Error starting camera&quot;, e);</b>
+&nbsp;
+<b class="nc">&nbsp;            Toast.makeText(</b>
+&nbsp;                    ListItemsActivity.this,
+<b class="nc">&nbsp;                    getString(R.string.no_camera_app),</b>
+<b class="nc">&nbsp;                    Toast.LENGTH_LONG).show();</b>
+&nbsp;
+<b class="nc">&nbsp;            Log.i(TAG, getString(R.string.no_camera_app));</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public void onRequestPermissionsResult(
+&nbsp;            int requestCode,
+&nbsp;            @NonNull String[] permissions,
+&nbsp;            @NonNull int[] grantResults) {
+&nbsp;
+<b class="nc">&nbsp;        super.onRequestPermissionsResult(</b>
+&nbsp;                requestCode,
+&nbsp;                permissions,
+&nbsp;                grantResults);
+&nbsp;
+<b class="nc">&nbsp;        if (requestCode == 100) {</b>
+&nbsp;
+<b class="nc">&nbsp;            if (grantResults.length &gt; 0 &amp;&amp;</b>
+&nbsp;                    grantResults[0] ==
+&nbsp;                            PackageManager.PERMISSION_GRANTED) {
+&nbsp;
+<b class="nc">&nbsp;                launchCamera();</b>
+&nbsp;
+&nbsp;            } else {
+&nbsp;
+<b class="nc">&nbsp;                Toast.makeText(</b>
+&nbsp;                        this,
+&nbsp;                        &quot;Camera permission denied&quot;,
+<b class="nc">&nbsp;                        Toast.LENGTH_LONG).show();</b>
+&nbsp;
+<b class="nc">&nbsp;                Log.i(TAG, &quot;Camera permission denied&quot;);</b>
+&nbsp;            }
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onActivityResult(
+&nbsp;            int requestCode,
+&nbsp;            int resultCode,
+&nbsp;            Intent data) {
+&nbsp;
+<b class="nc">&nbsp;        super.onActivityResult(</b>
+&nbsp;                requestCode,
+&nbsp;                resultCode,
+&nbsp;                data);
+&nbsp;
+<b class="nc">&nbsp;        if (requestCode == 200 &amp;&amp;</b>
+&nbsp;                resultCode == RESULT_OK &amp;&amp;
+&nbsp;                data != null &amp;&amp;
+<b class="nc">&nbsp;                data.getExtras() != null) {</b>
+&nbsp;
+<b class="nc">&nbsp;            Bitmap photo =</b>
+<b class="nc">&nbsp;                    (Bitmap) data.getExtras().get(&quot;data&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;            imageButton.setImageBitmap(photo);</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;
+&nbsp;    public void print(String message) {
+&nbsp;
+<b class="nc">&nbsp;        Log.i(TAG, message);</b>
+&nbsp;
+<b class="nc">&nbsp;        Toast.makeText(</b>
+&nbsp;                this,
+&nbsp;                message,
+<b class="nc">&nbsp;                Toast.LENGTH_SHORT).show();</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean onSupportNavigateUp() {
+<b class="nc">&nbsp;        finish();</b>
+<b class="nc">&nbsp;        return true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStart() {
+<b class="nc">&nbsp;        super.onStart();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onStart&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onResume() {
+<b class="nc">&nbsp;        super.onResume();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onResume&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onPause() {
+<b class="nc">&nbsp;        super.onPause();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onPause&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStop() {
+<b class="nc">&nbsp;        super.onStop();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onStop&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onDestroy() {
+<b class="nc">&nbsp;        super.onDestroy();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onDestroy&quot;);</b>
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-07 20:30</div>
+</div>
+</body>
+</html>

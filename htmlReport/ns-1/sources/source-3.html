@@ -1,0 +1,296 @@
+
+
+
+<!DOCTYPE html>
+<html id="htmlId">
+<head>
+  <meta http-equiv="Content-Type" content="text/html;charset=UTF-8"> 
+  <title>Coverage Report > ChatWindow</title>
+  <style type="text/css">
+    @import "../../css/coverage.css";
+    @import "../../css/idea.min.css";
+  </style>
+  <script type="text/javascript" src="../../js/highlight.min.js"></script>
+  <script type="text/javascript" src="../../js/highlightjs-line-numbers.min.js"></script>
+</head>
+
+<body>
+<div class="content">
+<div class="breadCrumbs">
+Current scope:     <a href="../../index.html">all classes</a>
+    <span class="separator">|</span>
+    <a href="../index.html">com.example.androidassignments</a>
+</div>
+
+<h1>Coverage Summary for Class: ChatWindow (com.example.androidassignments)</h1>
+
+<table class="coverageStats">
+
+<tr>
+  <th class="name">Class</th>
+<th class="coverageStat 
+">
+  Method, %
+</th>
+<th class="coverageStat 
+">
+  Branch, %
+</th>
+<th class="coverageStat 
+">
+  Line, %
+</th>
+</tr>
+<tr>
+  <td class="name">ChatWindow</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/9)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/30)
+  </span>
+</td>
+</tr>
+  <tr>
+    <td class="name">ChatWindow$ChatAdapter</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/2)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/14)
+  </span>
+</td>
+  </tr>
+<tr>
+  <td class="name"><strong>Total</strong></td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/13)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/4)
+  </span>
+</td>
+<td class="coverageStat">
+  <span class="percent">
+    0%
+  </span>
+  <span class="absValue">
+    (0/44)
+  </span>
+</td>
+</tr>
+</table>
+
+<br/>
+<br/>
+
+
+<pre>
+<code class="sourceCode" id="sourceCode">&nbsp;package com.example.androidassignments;
+&nbsp;
+&nbsp;import android.content.Context;
+&nbsp;import android.os.Bundle;
+&nbsp;import android.util.Log;
+&nbsp;import android.view.LayoutInflater;
+&nbsp;import android.view.View;
+&nbsp;import android.view.ViewGroup;
+&nbsp;import android.widget.ArrayAdapter;
+&nbsp;import android.widget.Button;
+&nbsp;import android.widget.EditText;
+&nbsp;import android.widget.ListView;
+&nbsp;import android.widget.TextView;
+&nbsp;
+&nbsp;import androidx.appcompat.app.AppCompatActivity;
+&nbsp;
+&nbsp;import java.util.ArrayList;
+&nbsp;
+<b class="nc">&nbsp;public class ChatWindow extends AppCompatActivity {</b>
+&nbsp;
+<b class="nc">&nbsp;    private final String TAG = &quot;ChatWindow&quot;;</b>
+&nbsp;
+&nbsp;    private ListView listView;
+&nbsp;    private EditText textInput;
+&nbsp;    private Button sendButton;
+&nbsp;
+<b class="nc">&nbsp;    private ArrayList&lt;String&gt; messages = new ArrayList&lt;&gt;();</b>
+&nbsp;
+&nbsp;    private ChatAdapter messageAdapter;
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onCreate(Bundle savedInstanceState) {
+<b class="nc">&nbsp;        super.onCreate(savedInstanceState);</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onCreate&quot;);</b>
+&nbsp;
+<b class="nc">&nbsp;        setContentView(R.layout.activity_chat_window);</b>
+&nbsp;
+<b class="nc">&nbsp;        if (getSupportActionBar() != null) {</b>
+<b class="nc">&nbsp;            getSupportActionBar().setDisplayHomeAsUpEnabled(true);</b>
+&nbsp;        }
+&nbsp;
+<b class="nc">&nbsp;        listView = findViewById(R.id.listView);</b>
+<b class="nc">&nbsp;        textInput = findViewById(R.id.textInput);</b>
+<b class="nc">&nbsp;        sendButton = findViewById(R.id.sendButton);</b>
+&nbsp;
+<b class="nc">&nbsp;        messageAdapter = new ChatAdapter(this);</b>
+<b class="nc">&nbsp;        listView.setAdapter(messageAdapter);</b>
+&nbsp;
+<b class="nc">&nbsp;        sendButton.setOnClickListener(v -&gt; {</b>
+&nbsp;
+<b class="nc">&nbsp;            String message = textInput.getText().toString();</b>
+<b class="nc">&nbsp;            ChatLogic.addMessage(messages, message);</b>
+<b class="nc">&nbsp;            messageAdapter.notifyDataSetChanged();</b>
+<b class="nc">&nbsp;            textInput.setText(&quot;&quot;);</b>
+&nbsp;        });
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    public boolean onSupportNavigateUp() {
+<b class="nc">&nbsp;        finish();</b>
+<b class="nc">&nbsp;        return true;</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStart() {
+<b class="nc">&nbsp;        super.onStart();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onStart&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onResume() {
+<b class="nc">&nbsp;        super.onResume();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onResume&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onPause() {
+<b class="nc">&nbsp;        super.onPause();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onPause&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onStop() {
+<b class="nc">&nbsp;        super.onStop();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onStop&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    @Override
+&nbsp;    protected void onDestroy() {
+<b class="nc">&nbsp;        super.onDestroy();</b>
+<b class="nc">&nbsp;        Log.i(TAG, &quot;inside onDestroy&quot;);</b>
+&nbsp;    }
+&nbsp;
+&nbsp;    private class ChatAdapter extends ArrayAdapter&lt;String&gt; {
+&nbsp;
+<b class="nc">&nbsp;        public ChatAdapter(Context ctx) {</b>
+<b class="nc">&nbsp;            super(ctx, 0);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+&nbsp;        public int getCount() {
+<b class="nc">&nbsp;            return messages.size();</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+&nbsp;        public String getItem(int position) {
+<b class="nc">&nbsp;            return messages.get(position);</b>
+&nbsp;        }
+&nbsp;
+&nbsp;        @Override
+&nbsp;        public View getView(int position,
+&nbsp;                            View convertView,
+&nbsp;                            ViewGroup parent) {
+&nbsp;
+<b class="nc">&nbsp;            LayoutInflater inflater =</b>
+<b class="nc">&nbsp;                    ChatWindow.this.getLayoutInflater();</b>
+&nbsp;
+<b class="nc">&nbsp;            View result = null;</b>
+&nbsp;
+<b class="nc">&nbsp;            if (ChatLogic.isEven(position)) {</b>
+<b class="nc">&nbsp;                result = inflater.inflate(</b>
+&nbsp;                        R.layout.chat_row_outgoing,
+&nbsp;                        null);
+&nbsp;            } else {
+<b class="nc">&nbsp;                result = inflater.inflate(</b>
+&nbsp;                        R.layout.chat_row_incoming,
+&nbsp;                        null);
+&nbsp;            }
+&nbsp;
+<b class="nc">&nbsp;            TextView message =</b>
+<b class="nc">&nbsp;                    result.findViewById(R.id.message_text);</b>
+&nbsp;
+<b class="nc">&nbsp;            message.setText(getItem(position));</b>
+&nbsp;
+<b class="nc">&nbsp;            return result;</b>
+&nbsp;        }
+&nbsp;    }
+&nbsp;}
+</code>
+</pre>
+</div>
+
+<script type="text/javascript">
+(function() {
+    var msie = false, msie9 = false;
+    /*@cc_on
+      msie = true;
+      @if (@_jscript_version >= 9)
+        msie9 = true;
+      @end
+    @*/
+
+    if (!msie || msie && msie9) {
+      hljs.highlightAll()
+      hljs.initLineNumbersOnLoad();
+    }
+})();
+</script>
+
+<div class="footer">
+    
+    <div style="float:right;">generated on 2026-06-07 20:30</div>
+</div>
+</body>
+</html>
